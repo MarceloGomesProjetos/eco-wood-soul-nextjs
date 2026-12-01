@@ -33,6 +33,14 @@ O formulário abre uma conversa no WhatsApp quando `NEXT_PUBLIC_WHATSAPP_NUMBER`
 ## Publicação
 Pode ser hospedado na Vercel ou em infraestrutura Node compatível. Configure o domínio `ecowoodsoul.com.br` no provedor de hospedagem e atualize os registros DNS conforme as instruções do provedor. Não altere o DNS do domínio atual antes de validar o novo site em ambiente de homologação.
 
+### Cloudflare Workers
+O projeto usa OpenNext para gerar o Worker do Next.js. No Workers Builds, configure:
+
+- **Build command:** `npx opennextjs-cloudflare build`
+- **Deploy command:** `npx wrangler deploy`
+
+Para executar localmente, use `npm run preview` ou `npm run deploy`.
+
 ## Próximas etapas
 1. Validar textos, catálogo, garantias e especificações técnicas com a empresa.
 2. Inserir logotipo vetorial final (SVG) e fotografias reais.
