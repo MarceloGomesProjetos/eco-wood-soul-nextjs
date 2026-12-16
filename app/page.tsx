@@ -76,8 +76,8 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a href="#inicio" className="brand" aria-label="Eco Wood Soul - início" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /><b /></span>
-          <span className="brand-copy"><strong>ECO WOOD SOUL</strong><small>SOLUÇÕES ARQUITETÔNICAS</small></span>
+          <img className="brand-symbol" src="/brand/simbolo-eco-wood-soul.png" alt="" width={192} height={191} />
+          <span className="brand-copy"><strong>ECO WOOD SOUL</strong></span>
         </a>
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>
           {menuOpen ? <X /> : <Menu />}
@@ -199,9 +199,8 @@ export default function Home() {
 
       <footer className="footer">
         <div className="footer-top">
-          <a href="#inicio" className="brand brand-footer">
-            <span className="brand-mark" aria-hidden="true"><i /><i /><i /><i /><b /></span>
-            <span className="brand-copy"><strong>ECO WOOD SOUL</strong><small>SOLUÇÕES ARQUITETÔNICAS</small></span>
+          <a href="#inicio" className="brand brand-footer" aria-label="Eco Wood Soul - início">
+            <img className="brand-logo-full" src="/brand/logo-eco-wood-soul-claro.png" alt="Eco Wood Soul" width={192} height={214} />
           </a>
           <p>A beleza da madeira.<br /><em>A inteligência da tecnologia.</em></p>
           <div className="footer-links"><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
