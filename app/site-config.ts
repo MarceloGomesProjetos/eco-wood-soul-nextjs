@@ -7,9 +7,9 @@ export const contato = {
   instagram: "https://www.instagram.com/ecowoodsoul", // Ex.: "https://www.instagram.com/ecowoodsoul"
   facebook: "https://www.facebook.com/ecowoodsoul.ews", // Ex.: "https://www.facebook.com/ecowoodsoul"
   email: "ecowoodsoul@gmail.com",
-  endereco: "Rua Constância Pereira Demétrio, 110 – Areias",
-  cidade: "Garopaba - SC", // Ex.: "Garopaba – SC"
-  cep: "88499-000",
+  endereco: "Rua Constancia Pereira Demetrio, 810 - Bairro Areias",
+  cidade: "Paulo Lopes - SC", // Ex.: "Garopaba – SC"
+  cep: "88495-000",
 };
 
 export function whatsappUrl(message: string) {
