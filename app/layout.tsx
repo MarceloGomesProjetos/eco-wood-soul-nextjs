@@ -19,7 +19,7 @@ const cormorant = localFont({
 
 const siteUrl = "https://eco-wood-soul-nextjs.marcelo-gomes.workers.dev";
 const siteTitle = "Eco Wood Soul | Soluções Arquitetônicas";
-const siteDescription = "Soluções arquitetônicas em WPC, HPL, decks, fachadas e revestimentos para projetos que conectam natureza, design e tecnologia.";
+const siteDescription = "Soluções arquitetônicas em WPC, APC e HPL, com portas, portões, fachada ventilada e instalação em todo o Brasil.";
 const socialImage = {
   url: `${siteUrl}/opengraph-image`,
   width: 1200,

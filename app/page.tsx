@@ -3,8 +3,9 @@
 import { useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Menu, X, Leaf, Layers3, Ruler,
-  ShieldCheck, Instagram, MessageCircle, ChevronDown
+  ShieldCheck, Instagram, Facebook, Mail, MapPin, MessageCircle
 } from "lucide-react";
+import { contato, whatsappUrl, enderecoCompleto } from "./site-config";
 
 const solutions = [
   {
@@ -12,30 +13,46 @@ const solutions = [
     title: "Fachadas",
     text: "Texturas e acabamentos que valorizam volumes e reforçam a identidade arquitetônica.",
     image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85",
-    alt: "Fachada contemporânea com materiais naturais"
+    href: "#materiais",
   },
   {
     number: "02",
     title: "Decks",
     text: "Superfícies para áreas externas que equilibram conforto, estética e funcionalidade.",
     image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85",
-    alt: "Terraço contemporâneo com deck"
+    href: "#materiais",
   },
   {
     number: "03",
     title: "Ripados e revestimentos",
     text: "Ritmo, profundidade e personalidade para espaços internos e externos.",
     image: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1100&q=85",
-    alt: "Interior contemporâneo com revestimentos em madeira"
+    href: "#materiais",
   },
   {
     number: "04",
-    title: "Sistemas HPL e WPC",
-    text: "Materiais e sistemas para projetos que pedem especificação técnica e acabamento cuidadoso.",
+    title: "Portas, portões e fachada ventilada",
+    text: "Sistemas sob medida revestidos com o mesmo material do projeto, com instalação da nossa equipe.",
     image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85",
-    alt: "Arquitetura residencial moderna"
+    href: "#sistemas",
   }
 ];
+
+const materials = [
+  { code: "WPC", name: "Wood Plastic Composite", text: "Compósito de madeira e polímero para decks, fachadas e ripados, em áreas internas e externas." },
+  { code: "APC", name: "Alumínio Plástico Composite", text: "Alumínio revestido com lâmina de madeira ecológica: a leveza e a precisão do alumínio com o visual da madeira." },
+  { code: "HPL", name: "High Pressure Laminate", text: "Laminado de alta pressão para fachadas e revestimentos que pedem acabamento uniforme." }
+];
+
+const systems = [
+  { title: "Porta camarão", text: "Folhas articuladas que se recolhem e liberam o vão inteiro." },
+  { title: "Porta de correr", text: "Folhas deslizantes que integram ambientes sem ocupar área de abertura." },
+  { title: "Porta pivotante e de giro externo", text: "Portas de grande formato, com eixo pivotante ou abertura para fora." },
+  { title: "Portões", text: "Portões revestidos que seguem a mesma linguagem da fachada." },
+  { title: "Fachada ventilada", text: "Revestimento fixado com afastamento da parede, formando uma câmara de ar." }
+];
+
+const labor = ["Usinagem", "Instalação na obra", "Montagem dos sistemas", "Aplicação dos revestimentos"];
 
 const benefits = [
   { icon: Leaf, title: "Escolhas conscientes", text: "Materiais selecionados considerando aplicação, uso e especificações de cada projeto." },
@@ -44,11 +61,7 @@ const benefits = [
   { icon: ShieldCheck, title: "Atenção aos detalhes", text: "Cuidado com especificação, planejamento e qualidade de execução." }
 ];
 
-function whatsappUrl(message: string) {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-  if (!number) return "#contato";
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-}
+const partners = ["Yardcom", "Rushil"];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -61,16 +74,14 @@ export default function Home() {
     const email = String(data.get("email") || "");
     const project = String(data.get("project") || "");
     const message = `Olá! Meu nome é ${name}. E-mail: ${email}. Meu projeto: ${project}`;
-    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-    if (number) {
-      window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-      setFormSent(true);
-    } else {
-      setFormSent(true);
+    if (contato.whatsapp) {
+      window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
     }
+    setFormSent(true);
   }
 
   const closeMenu = () => setMenuOpen(false);
+  const endereco = enderecoCompleto();
 
   return (
     <main>
@@ -85,7 +96,8 @@ export default function Home() {
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegação principal">
           <a href="#inicio" onClick={closeMenu}>Início</a>
           <a href="#solucoes" onClick={closeMenu}>Soluções</a>
-          <a href="#diferenciais" onClick={closeMenu}>Diferenciais</a>
+          <a href="#materiais" onClick={closeMenu}>Materiais</a>
+          <a href="#sistemas" onClick={closeMenu}>Sistemas</a>
           <a href="#projetos" onClick={closeMenu}>Projetos</a>
           <a href="#contato" onClick={closeMenu}>Contato</a>
           <a className="nav-cta" href={whatsappUrl("Olá! Gostaria de conversar sobre um projeto.")}> <MessageCircle size={16} /> Solicitar orçamento</a>
@@ -98,9 +110,9 @@ export default function Home() {
         <div className="hero-content">
           <p className="eyebrow light">NATUREZA · DESIGN · DURABILIDADE</p>
           <h1>A beleza da madeira.<br /><em>A inteligência da tecnologia.</em></h1>
-          <p className="hero-description">Soluções arquitetônicas em WPC, HPL e revestimentos para projetos que valorizam estética, funcionalidade e personalidade.</p>
+          <p className="hero-description">Soluções arquitetônicas em WPC, APC e HPL, com sistemas de portas, portões e fachada ventilada e instalação em todo o Brasil.</p>
           <a className="button button-sand" href="#contato">Vamos conversar sobre seu projeto <ArrowRight size={17} /></a>
-          <div className="hero-tags"><span>Fachadas</span><span>Decks</span><span>Ripados</span><span>Revestimentos</span></div>
+          <div className="hero-tags"><span>Fachadas</span><span>Decks</span><span>Revestimentos</span><span>Portas e portões</span></div>
         </div>
         <span className="hero-index">01 / 04</span>
       </section>
@@ -111,20 +123,20 @@ export default function Home() {
           <h2>Projetos exigem mais do que bons materiais. <em>Exigem boas escolhas.</em></h2>
         </div>
         <div className="intro-copy">
-          <p>Conectamos materiais, tecnologia e conhecimento técnico para ajudar a transformar fachadas, decks e ambientes com soluções alinhadas à arquitetura de cada projeto.</p>
+          <p>Conectamos materiais, sistemas e mão de obra própria para transformar fachadas, decks e ambientes com soluções alinhadas à arquitetura de cada projeto.</p>
           <a className="text-link" href="#diferenciais">Conheça nossa abordagem <ArrowUpRight size={17} /></a>
         </div>
       </section>
 
       <section className="solutions section-wrap" id="solucoes">
         <div className="section-heading">
-          <div><p className="eyebrow">MATÉRIA, FORMA E FUNÇÃO</p><h2>Materiais que dão forma <em>à arquitetura.</em></h2></div>
-          <p>Explore soluções para diferentes linguagens, ambientes e necessidades de projeto.</p>
+          <div><p className="eyebrow">MATÉRIA, FORMA E FUNÇÃO</p><h2>Soluções que dão forma <em>à arquitetura.</em></h2></div>
+          <p>Revestimentos e sistemas para diferentes linguagens, ambientes e necessidades de projeto.</p>
         </div>
         <div className="solution-grid">
           {solutions.map((item) => (
             <article className="solution-card" key={item.number}>
-              <a className="solution-image" href="#contato" style={{ backgroundImage: `url("${item.image}")` }} aria-label={`Conversar sobre ${item.title}`}>
+              <a className="solution-image" href={item.href} style={{ backgroundImage: `url("${item.image}")` }} aria-label={`Saiba mais sobre ${item.title}`}>
                 <span className="card-number">{item.number}</span><span className="card-arrow"><ArrowUpRight size={20} /></span>
               </a>
               <div className="solution-card-copy"><h3>{item.title}</h3><p>{item.text}</p></div>
@@ -140,6 +152,42 @@ export default function Home() {
           <h2>Arquitetura que se conecta <em>com a natureza.</em></h2>
           <p>Mais do que escolher um acabamento, cada projeto pede uma solução coerente com seu uso, sua estética e suas exigências técnicas.</p>
           <a className="button button-outline-light" href="#contato">Fale com nossa equipe <ArrowRight size={17} /></a>
+        </div>
+      </section>
+
+      <section className="materials section-wrap" id="materiais">
+        <div className="section-heading">
+          <div><p className="eyebrow">MATERIAIS</p><h2>Três revestimentos, <em>uma mesma linguagem.</em></h2></div>
+          <p>A estética da madeira com materiais pensados para durar e exigir pouca manutenção.</p>
+        </div>
+        <div className="material-grid">
+          {materials.map((item) => (
+            <article className="material" key={item.code}>
+              <span className="material-code">{item.code}</span>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="systems" id="sistemas">
+        <div className="section-wrap systems-inner">
+          <div className="systems-copy">
+            <p className="eyebrow light">SISTEMAS E INSTALAÇÃO</p>
+            <h2>Sistemas que <em>completam o projeto.</em></h2>
+            <div className="labor">
+              <h3>Mão de obra própria</h3>
+              <ul>{labor.map((item) => <li key={item}>{item}</li>)}</ul>
+              <p>Atendemos em todo o Brasil.</p>
+              <a className="button button-sand" href={whatsappUrl("Olá! Gostaria de um orçamento de sistema e instalação.")}>Solicitar orçamento de instalação <ArrowRight size={17} /></a>
+            </div>
+          </div>
+          <ol className="process-list">
+            {systems.map((item, index) => (
+              <li key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -168,13 +216,21 @@ export default function Home() {
         <p className="image-note">Imagens conceituais ilustrativas. Serão substituídas por fotografias de projetos e materiais reais da Eco Wood Soul.</p>
       </section>
 
+      <section className="partners section-wrap" aria-label="Marcas parceiras">
+        <p className="eyebrow">MARCAS PARCEIRAS</p>
+        <div className="partner-row">
+          {partners.map((name) => <span className="partner-name" key={name}>{name}</span>)}
+        </div>
+        <p className="partner-note">Somos distribuidores exclusivos das marcas Yardcom e Rushil.</p>
+      </section>
+
       <section className="process">
         <div className="section-wrap process-inner">
           <div><p className="eyebrow light">UM PROCESSO CLARO</p><h2>Do primeiro contato <em>à escolha certa.</em></h2></div>
           <ol className="process-list">
             <li><span>01</span><div><h3>Entendemos o projeto</h3><p>Conversamos sobre ambiente, dimensões, referências e expectativas.</p></div></li>
-            <li><span>02</span><div><h3>Avaliamos as soluções</h3><p>Consideramos materiais, aplicações e requisitos técnicos.</p></div></li>
-            <li><span>03</span><div><h3>Planejamos os próximos passos</h3><p>Alinhamos escopo, especificações e encaminhamento da proposta.</p></div></li>
+            <li><span>02</span><div><h3>Avaliamos as soluções</h3><p>Consideramos materiais, sistemas, aplicações e requisitos técnicos.</p></div></li>
+            <li><span>03</span><div><h3>Executamos com equipe própria</h3><p>Usinagem, montagem e instalação na obra, em todo o Brasil.</p></div></li>
           </ol>
         </div>
       </section>
@@ -184,15 +240,20 @@ export default function Home() {
           <p className="eyebrow">SEU PROJETO COMEÇA AQUI</p>
           <h2>Vamos transformar <em>sua ideia em espaço.</em></h2>
           <p>Conte um pouco sobre o que você está planejando. Nossa equipe poderá orientar os próximos passos.</p>
-          <a className="contact-whatsapp" href={whatsappUrl("Olá! Gostaria de conversar sobre uma solução arquitetônica.")}><MessageCircle size={19} /> Conversar pelo WhatsApp <ArrowUpRight size={17} /></a>
-          <p className="contact-small">Configure o número oficial de atendimento no arquivo .env.local antes de publicar.</p>
+          {contato.whatsapp && <a className="contact-whatsapp" href={whatsappUrl("Olá! Gostaria de conversar sobre uma solução arquitetônica.")}><MessageCircle size={19} /> Conversar pelo WhatsApp <ArrowUpRight size={17} /></a>}
+          <ul className="contact-list">
+            {contato.email && <li><Mail size={16} /><a href={`mailto:${contato.email}`}>{contato.email}</a></li>}
+            {endereco && <li><MapPin size={16} /><span>{endereco}</span></li>}
+            {contato.instagram && <li><Instagram size={16} /><a href={contato.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>}
+            {contato.facebook && <li><Facebook size={16} /><a href={contato.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>}
+          </ul>
         </div>
         <form className="contact-form" onSubmit={submitForm}>
           <label>Seu nome<input name="name" required placeholder="Como podemos chamar você?" /></label>
           <label>Seu e-mail<input name="email" type="email" required placeholder="voce@email.com" /></label>
-          <label>Conte sobre seu projeto<textarea name="project" rows={4} required placeholder="Ex.: fachada residencial, deck, revestimento..." /></label>
+          <label>Conte sobre seu projeto<textarea name="project" rows={4} required placeholder="Ex.: fachada ventilada, deck, porta camarão..." /></label>
           <button className="button button-green" type="submit">Enviar informações <ArrowRight size={17} /></button>
-          {formSent && <p className="form-feedback" role="status">Obrigado! Se o WhatsApp ainda não estiver configurado, fale com a equipe pelo canal oficial do site.</p>}
+          {formSent && <p className="form-feedback" role="status">{contato.whatsapp ? "Obrigado! Abrimos o WhatsApp com a sua mensagem." : `Obrigado! Fale com a equipe pelo e-mail ${contato.email}.`}</p>}
           <small>Ao enviar, você concorda em ser contatado sobre sua solicitação.</small>
         </form>
       </section>
@@ -203,9 +264,13 @@ export default function Home() {
             <img className="brand-logo-full" src="/brand/logo-eco-wood-soul-claro.png" alt="Eco Wood Soul" width={192} height={214} />
           </a>
           <p>A beleza da madeira.<br /><em>A inteligência da tecnologia.</em></p>
-          <div className="footer-links"><a href="#solucoes">Soluções</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></div>
+          <div className="footer-links">
+            <a href="#solucoes">Soluções</a><a href="#materiais">Materiais</a><a href="#sistemas">Sistemas</a><a href="#contato">Contato</a>
+            {contato.instagram && <a href={contato.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram size={16} /></a>}
+            {contato.facebook && <a href={contato.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={16} /></a>}
+          </div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Eco Wood Soul. Todos os direitos reservados.</span><span>Design, natureza e tecnologia.</span></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Eco Wood Soul. Todos os direitos reservados.</span>{endereco && <span>{endereco}</span>}</div>
       </footer>
     </main>
   );
