@@ -4,7 +4,7 @@ export const contato = {
   // WhatsApp do Clóvis: só números, com 55 + DDD. Ex.: "5548999999999".
   // Se ficar vazio, usa a variável NEXT_PUBLIC_WHATSAPP_NUMBER do build.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || " 048991909737",
-  instagram: "https://www.instagram.com/ecowoodsoul?fqnt=eTV3ZXZ4cm0xeGFp", // Ex.: "https://www.instagram.com/ecowoodsoul"
+  instagram: "https://www.instagram.com/ecowoodsoul", // Ex.: "https://www.instagram.com/ecowoodsoul"
   facebook: "https://www.facebook.com/ecowoodsoul.ews", // Ex.: "https://www.facebook.com/ecowoodsoul"
   email: "ecowoodsoul@gmail.com",
   endereco: "Rua Constância Pereira Demétrio, 110 – Areias",
