@@ -2,10 +2,9 @@
 // Campos vazios ficam escondidos na página.
 export const contato = {
   // WhatsApp do Clóvis: só números, com 55 + DDD. Ex.: "5548999999999".
-  // Se ficar vazio, usa a variável NEXT_PUBLIC_WHATSAPP_NUMBER do build.
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
-  instagram: "", // Ex.: "https://www.instagram.com/ecowoodsoul"
-  facebook: "", // Ex.: "https://www.facebook.com/ecowoodsoul"
+  whatsapp: "554891905353", // número do site antigo, mantido por enquanto
+  instagram: "https://www.instagram.com/ecowoodsoul",
+  facebook: "https://www.facebook.com/ecowoodsoul.ews",
   email: "ecowoodsoul@gmail.com",
   endereco: "Rua Constância Pereira Demétrio, 110 – Areias",
   cidade: "", // Ex.: "Garopaba – SC"
