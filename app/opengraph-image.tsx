@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
             <span>A beleza da madeira.</span>
             <span style={{ color: "#d2b18c", fontStyle: "italic" }}>A inteligência da tecnologia.</span>
           </div>
-          <div style={{ display: "flex", marginTop: 32, fontSize: 21, color: "#e0ded4", letterSpacing: 0.3 }}>Fachadas · Decks · Ripados · Revestimentos</div>
+          <div style={{ display: "flex", marginTop: 32, fontSize: 21, color: "#e0ded4", letterSpacing: 0.3 }}>Fachadas · Decks · Revestimentos · Portas e portões</div>
         </div>
         <div style={{ position: "absolute", right: 72, bottom: 60, display: "flex", fontSize: 13, letterSpacing: 3, color: "#d2b18c" }}>ECO-WOOD-SOUL-NEXTJS.MARCELO-GOMES.WORKERS.DEV</div>
       </div>
