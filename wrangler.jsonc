@@ -1,4 +1,5 @@
 {
+  "name": "eco-wood-soul-nextjs",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-10-13",   // must be 2024-09-23 or later
   "compatibility_flags": ["nodejs_compat"],
